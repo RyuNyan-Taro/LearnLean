@@ -2,7 +2,8 @@
 
 #eval String.append "Great " (String.append "oak " "tree")
 #eval String.append "it is " (if 1 > 2 then "yes" else "no")
-#eval String.append "it is"
+--the below is error of could not synthesize a `Repr` or `ToString` instance for type
+--#eval String.append "it is"
 #eval String.append "it is " (if 1 > 2 then "yes" else "no")
 #eval 42 + 19
 #eval String.append "A" (String.append "B" "C")
