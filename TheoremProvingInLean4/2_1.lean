@@ -33,3 +33,4 @@ def b2 : Bool := false
 #eval Nat.add 5 4
 #eval (3, 5).1
 #eval (3, 5).2
+#eval (3, 5)
