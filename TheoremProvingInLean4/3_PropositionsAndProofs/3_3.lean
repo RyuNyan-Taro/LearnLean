@@ -55,5 +55,17 @@ example (h : p ∨ q) : q ∨ p :=
     (fun hp: p => Or.inr hp)
     (fun hq: q => Or.inl hq)
 
+example (hp : p) (hnp : ¬p) : q := False.elim (hnp hp)
+
+variable (r : Prop)
+
+example (hnp : ¬p) (hq : q) (hqp : q → p) : r :=
+  absurd (hqp hq) hnp
+
+theorem and_swap : p ∧ q ↔ q ∧ p :=
+  Iff.intro
+  (fun h : p ∧ q => show q ∧ p from And.intro (And.right h) (And.left h))
+  (fun h : q ∧ p => show p ∧ q from And.intro (And.right h) (And.left h))
+
 
 
