@@ -32,3 +32,12 @@ theorem T_beta
     a = e :=
   calc
     a = e := by rw [h1, h2, h3, Nat.add_comm, h4]
+
+theorem T_gamma
+    (h1 : a = b)
+    (h2 : b = c + 1)
+    (h3 : c = d)
+    (h4 : e = 1 + d) :
+    a = e :=
+  calc
+    a = e := by simp [h1, h2, h3, Nat.add_comm, h4]
