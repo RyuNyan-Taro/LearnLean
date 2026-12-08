@@ -49,3 +49,10 @@ example (h1 : a = b) (h2 : b ≤ c) (h3 : c + 1 < d) : a < d :=
     _ < b + 1 := Nat.lt_succ_self b
     _ ≤ c + 1 := Nat.succ_le_succ h2
     _ < d := h3
+
+example : ∃ x : Nat, x > 0 :=
+  have h : 1 > 0 := Nat.zero_lt_succ 0
+  ⟨1, h⟩
+
+def divides (x y : Nat) : Prop :=
+  ∃ k, k*x = y
