@@ -64,3 +64,12 @@ theorem divides_trans (h₁ : divides x y) (h₂ : divides y z) : divides x z :=
 
 theorem divides_mul (x : Nat) (k : Nat) : divides x (k*x) :=
   ⟨k, rfl⟩
+
+instance : Trans divides divides divides where
+  trans := divides_trans
+
+example (h₁ : divides x y) (h₂ : y = z) : divides x (2*z) :=
+  calc
+    divides x y := h₁
+    _ = z := h₂
+    divides _ (2*z) := divides_mul ..
