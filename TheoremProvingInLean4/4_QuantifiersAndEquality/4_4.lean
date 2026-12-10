@@ -31,3 +31,10 @@ example (h : ∃ x, p x ∧ q x) : ∃ x, q x ∧ p x :=
 example (h : ∃ x, p x ∧ q x) : ∃ x, q x ∧ p x :=
   match h with
   | ⟨w, hw⟩ => ⟨w , hw.right, hw.left⟩
+
+variable (α : Type) (p q : α → Prop)
+variable (r : Prop)
+
+example : (∃ x : α, r) -> r :=
+  fun ⟨w, hr⟩ => hr
+
