@@ -38,3 +38,5 @@ variable (r : Prop)
 example : (∃ x : α, r) -> r :=
   fun ⟨w, hr⟩ => hr
 
+example (a : α) : r → (∃ x : α, r) :=
+  fun hr : r => ⟨a, hr⟩
