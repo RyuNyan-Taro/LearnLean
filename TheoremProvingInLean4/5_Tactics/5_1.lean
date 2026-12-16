@@ -57,3 +57,11 @@ example : ∀ a b c : Nat, a = b → a = c → b = c := by
   intro a b c h₁ h₂
   exact Eq.trans (Eq.symm h₁) h₂
 
+example (p q : α → Prop) : (∃ x, p x ∧  q x) → ∃ x, q x ∧ p x := by
+  intro ⟨w, hpw, hqw⟩
+  exact ⟨w, hqw, hpw⟩
+
+example (p q : α → Prop) : (∃ x, p x ∨ q x) → ∃ x, q x ∨ p x := by
+  intro
+  | ⟨w, Or.inl h⟩ => exact ⟨w, Or.inr h⟩
+  | ⟨w, Or.inr h⟩ => exact ⟨w, Or.inl h⟩
