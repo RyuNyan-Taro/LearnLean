@@ -120,3 +120,19 @@ example (x y : Nat) (h : x = y) : y = x := by
   intros
   apply Eq.symm
   assumption
+
+example (x y : Nat) (h : x = y) : y = x := by
+  revert x y
+  intros
+  apply Eq.symm
+  assumption
+
+example : 3 = 3 := by
+  generalize 3 = x
+  revert x
+  intro y
+  rfl
+
+example : 2 + 3 = 5 := by
+  generalize h : 3 = x
+  rw [<- h]
