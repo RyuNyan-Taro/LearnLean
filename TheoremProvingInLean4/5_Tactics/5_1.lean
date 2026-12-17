@@ -97,3 +97,15 @@ example : ∀ a b c d : Nat, a = b → a = d → a = c → c = b := by
 
 example (y : Nat) : (fun x : Nat => 0) y = 0 := by
   rfl
+
+example : ∀ a b c : Nat, a = b → a = c → c = b := by
+  intros
+  apply Eq.trans
+  apply Eq.symm
+  repeat assumption
+
+example (x : Nat) : x = x := by
+  revert x
+  intro y
+  rfl
+
