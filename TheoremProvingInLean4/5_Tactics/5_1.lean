@@ -109,3 +109,14 @@ example (x : Nat) : x = x := by
   intro y
   rfl
 
+example (x y : Nat) (h : x = y) : y = x := by
+  revert h
+  intro h₁
+  apply Eq.symm
+  assumption
+
+example (x y : Nat) (h : x = y) : y = x := by
+  revert x
+  intros
+  apply Eq.symm
+  assumption
