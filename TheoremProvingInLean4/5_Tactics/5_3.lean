@@ -3,3 +3,11 @@ example (p q : Prop) : p ∨ q → q ∨ p := by
   cases h with
   | inr hq => apply Or.inl ; exact hq
   | inl hp => apply Or.inr ; exact hp
+
+example (p q : Prop) : p ∨ q → q ∨ p := by
+  intro h
+  cases h
+  apply Or.inr
+  assumption
+  apply Or.inl
+  assumption
