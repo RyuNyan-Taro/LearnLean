@@ -11,3 +11,8 @@ example (p q : Prop) : p ∨ q → q ∨ p := by
   assumption
   apply Or.inl
   assumption
+
+example (p : Prop) : p ∨ p → p := by
+  intro h
+  cases h
+  repeat assumption
