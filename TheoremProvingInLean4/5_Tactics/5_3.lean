@@ -16,3 +16,7 @@ example (p : Prop) : p ∨ p → p := by
   intro h
   cases h
   repeat assumption
+
+example (p : Prop) : p ∨ p → p := by
+  intro h
+  cases h <;> assumption
