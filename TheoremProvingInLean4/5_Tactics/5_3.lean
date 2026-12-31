@@ -28,3 +28,22 @@ example (p q : Prop) : p ∨ q → q ∨ p := by
     assumption
   . apply Or.inl
     assumption
+
+example (p q : Prop) : p ∨ q → q ∨ p := by
+  intro h
+  cases h
+  case inr h =>
+    apply Or.inl
+    assumption
+  case inl h =>
+    apply Or.inr
+    assumption
+
+example (p q : Prop) : p ∨ q → q ∨ p := by
+  intro h
+  cases h
+  case inr h =>
+    apply Or.inl
+    assumption
+  . apply Or.inr
+    assumption
