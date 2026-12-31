@@ -20,3 +20,54 @@ example (p : Prop) : p ∨ p → p := by
 example (p : Prop) : p ∨ p → p := by
   intro h
   cases h <;> assumption
+
+example (p q : Prop) : p ∨ q → q ∨ p := by
+  intro h
+  cases h
+  . apply Or.inr
+    assumption
+  . apply Or.inl
+    assumption
+
+example (p q : Prop) : p ∨ q → q ∨ p := by
+  intro h
+  cases h
+  case inr h =>
+    apply Or.inl
+    assumption
+  case inl h =>
+    apply Or.inr
+    assumption
+
+example (p q : Prop) : p ∨ q → q ∨ p := by
+  intro h
+  cases h
+  case inr h =>
+    apply Or.inl
+    assumption
+  . apply Or.inr
+    assumption
+
+example (p q : Prop) : p ∧ q → q ∧ p := by
+  intro h
+  cases h with
+  | intro hp hq => constructor ; exact hq ; exact hp
+
+example (p q r : Prop) : p ∧ (q ∨ r) ↔ (p ∧ q) ∨ (p ∧ r) := by
+  apply Iff.intro
+  . intro h
+    cases h with
+    | intro hp hqr =>
+      cases hqr
+      . apply Or.inl ; constructor <;> assumption
+      . apply Or.inr ; constructor <;> assumption
+  . intro h
+    cases h with
+    | inl hpq =>
+      cases hpq with
+      | intro hp hq =>
+        constructor ; exact hp ; apply Or.inl ; exact hq
+    | inr hpr =>
+      cases hpr with
+      | intro hp hr =>
+        constructor ; exact hp ; apply Or.inr ; exact hr
