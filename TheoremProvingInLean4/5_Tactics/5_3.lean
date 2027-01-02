@@ -106,3 +106,17 @@ example (p q : Prop) : p ∧ ¬ p → q := by
   cases h
   contradiction
 
+example (p q r : Prop) : p ∧ (q ∨ r) ↔ (p ∧ q) ∨ (p ∧ r) := by
+  apply Iff.intro
+  . intro h
+    match h with
+    | ⟨_, Or.inl _⟩ =>
+      apply Or.inl ; constructor <;> assumption
+    | ⟨_, Or.inr _⟩ =>
+        apply Or.inr ; constructor <;> assumption
+  . intro h
+    match h with
+    | Or.inl ⟨hp, hq⟩ =>
+      constructor ; exact hp ; apply Or.inl ; exact hq
+    | Or.inr ⟨hp, hr⟩ =>
+      constructor ; exact hp ; apply Or.inr ; exact hr
