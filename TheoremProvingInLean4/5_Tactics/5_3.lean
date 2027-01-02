@@ -100,3 +100,9 @@ def swap_sum : Sum α β → Sum β α := by
   cases p
   . apply Sum.inr ; assumption
   . apply Sum.inl ; assumption
+
+example (p q : Prop) : p ∧ ¬ p → q := by
+  intro h
+  cases h
+  contradiction
+
