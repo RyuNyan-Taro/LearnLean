@@ -120,3 +120,16 @@ example (p q r : Prop) : p ∧ (q ∨ r) ↔ (p ∧ q) ∨ (p ∧ r) := by
       constructor ; exact hp ; apply Or.inl ; exact hq
     | Or.inr ⟨hp, hr⟩ =>
       constructor ; exact hp ; apply Or.inr ; exact hr
+
+example (p q r : Prop) : p ∧ (q ∨ r) ↔ (p ∧ q) ∨ (p ∧ r) := by
+  apply Iff.intro
+  . intro
+    | ⟨hp, Or.inl hq⟩ =>
+      apply Or.inl ; constructor <;> assumption
+    | ⟨hp, Or.inr hr⟩ =>
+      apply Or.inr ; constructor <;> assumption
+  . intro
+    | Or.inl ⟨hp, hq⟩ =>
+      constructor ; exact hp ; apply Or.inl ; exact hq
+    | Or.inr ⟨hp, hr⟩ =>
+      constructor ; exact hp ; apply Or.inr ; exact hr
