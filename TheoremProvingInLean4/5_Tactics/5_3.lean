@@ -81,3 +81,55 @@ example (p q : Nat → Prop) : (∃ x, p x) → ∃ x, p x ∨ q x := by
   intro h
   cases h with
   | intro x px => exists x; apply Or.inl ; exact px
+
+example (p q : Nat → Prop) : (∃ x, p x ∧ q x) → ∃ x, q x ∧ p x := by
+  intro h
+  cases h with
+  | intro x hpq =>
+    cases hpq with
+    | intro hp hq =>
+      exists x
+
+def swap_pair : α × β → β × α := by
+  intro p
+  cases p
+  constructor <;> assumption
+
+def swap_sum : Sum α β → Sum β α := by
+  intro p
+  cases p
+  . apply Sum.inr ; assumption
+  . apply Sum.inl ; assumption
+
+example (p q : Prop) : p ∧ ¬ p → q := by
+  intro h
+  cases h
+  contradiction
+
+example (p q r : Prop) : p ∧ (q ∨ r) ↔ (p ∧ q) ∨ (p ∧ r) := by
+  apply Iff.intro
+  . intro h
+    match h with
+    | ⟨_, Or.inl _⟩ =>
+      apply Or.inl ; constructor <;> assumption
+    | ⟨_, Or.inr _⟩ =>
+        apply Or.inr ; constructor <;> assumption
+  . intro h
+    match h with
+    | Or.inl ⟨hp, hq⟩ =>
+      constructor ; exact hp ; apply Or.inl ; exact hq
+    | Or.inr ⟨hp, hr⟩ =>
+      constructor ; exact hp ; apply Or.inr ; exact hr
+
+example (p q r : Prop) : p ∧ (q ∨ r) ↔ (p ∧ q) ∨ (p ∧ r) := by
+  apply Iff.intro
+  . intro
+    | ⟨hp, Or.inl hq⟩ =>
+      apply Or.inl ; constructor <;> assumption
+    | ⟨hp, Or.inr hr⟩ =>
+      apply Or.inr ; constructor <;> assumption
+  . intro
+    | Or.inl ⟨hp, hq⟩ =>
+      constructor ; exact hp ; apply Or.inl ; exact hq
+    | Or.inr ⟨hp, hr⟩ =>
+      constructor ; exact hp ; apply Or.inr ; exact hr
