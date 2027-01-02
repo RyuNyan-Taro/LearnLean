@@ -37,3 +37,20 @@ example (p q r : Prop) : p ∧ (q ∨ r) ↔ (p ∧ q) ∨ (p ∧ r) := by
     | inr hpr =>
       show p ∧ (q ∨ r)
       exact ⟨hpr.left, Or.inr hpr.right⟩
+
+example (n : Nat) : n + 1 = Nat.succ n := by
+  show Nat.succ n = Nat.succ n
+  rfl
+
+example (p q r : Prop) : p ∧ (q ∨ r) → (p ∧ q) ∨ (p ∧ r) := by
+  intro ⟨hp, hqr⟩
+  show (p ∧ q) ∨ (p ∧ r)
+  cases hqr with
+    | inl hq =>
+      have : p ∧ q := And.intro hp hq
+      apply Or.inl
+      exact this
+    | inr hr =>
+      have : p ∧ r := And.intro hp hr
+      apply Or.inr
+      exact this
